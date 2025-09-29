@@ -2,6 +2,32 @@
 
 A local web application that allows users to upload MP4 videos, automatically generate captions, and render them onto the video using Remotion. The app supports multiple caption styles and provides excellent support for Hinglish (Hindi + English mixed) captions.
 
+## System Requirements
+
+### Required Software
+
+- **VS Code** (Latest version recommended)
+- **Node.js** (Version 18.x or higher)
+  ```bash
+  node --version  # Should be v18.x.x or higher
+  ```
+- **Python** (Version 3.8 or higher)
+  ```bash
+  python --version  # Should be 3.8.x or higher
+  ```
+- **npm** (Version 9.x or higher)
+  ```bash
+  npm --version  # Should be 9.x.x or higher
+  ```
+
+### VS Code Extensions
+
+- Install the following extensions for the best development experience:
+  1. "JavaScript and TypeScript" by Microsoft
+  2. "Python" by Microsoft
+  3. "ESLint" for JavaScript linting
+  4. "Prettier" for code formatting
+
 ## Features
 
 - 🎥 Upload and preview MP4 videos
@@ -13,8 +39,6 @@ A local web application that allows users to upload MP4 videos, automatically ge
   - Karaoke-style with word highlighting
 - 🔄 Real-time preview with Remotion Player
 - 💾 Export final video as MP4
-
-## Prerequisites
 
 - Node.js (v18 or higher)
 - Python 3.8 or higher
@@ -31,60 +55,103 @@ A local web application that allows users to upload MP4 videos, automatically ge
     └── caption-craft/    # React + Remotion frontend
 ```
 
-## Setup Instructions
+## Setup Instructions in VS Code
 
-### 1. Clone the Repository
+### 1. Open Project in VS Code
 
-```bash
-git clone <repository-url>
-cd <repository-name>
-```
+1. Clone the repository:
+
+   ```bash
+   git clone <repository-url>
+   cd <repository-name>
+   ```
+
+2. Open VS Code:
+   ```bash
+   code .
+   ```
 
 ### 2. Backend Setup
 
-```bash
-cd Backend
+1. Open a new terminal in VS Code (Terminal → New Terminal)
+2. Navigate to the Backend directory:
 
-# Install Node.js dependencies
-npm install
+   ```bash
+   cd Backend
+   ```
 
-# Install Python dependencies (required for transcription)
-pip install -r requirements.txt
-```
+3. Install Node.js dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Install Python dependencies:
+
+   ```bash
+   # On macOS/Linux:
+   pip3 install -r requirements.txt
+
+   # On Windows:
+   pip install -r requirements.txt
+   ```
+
+5. Create a `.env` file in the Backend directory:
+   ```env
+   PORT=8000
+   PYTHON_CMD=python3  # Use 'python' on Windows
+   ```
 
 ### 3. Frontend Setup
 
-```bash
-cd Frontend/caption-craft
+1. Open another terminal in VS Code
+2. Navigate to the Frontend directory:
 
-# Install Node.js dependencies
-npm install
-```
+   ```bash
+   cd Frontend/caption-craft
+   ```
+
+3. Install Node.js dependencies:
+   ```bash
+   npm install
+   ```
 
 ## Running the Application
 
 1. **Start the Backend Server**
 
+In VS Code's terminal:
+
 ```bash
 cd Backend
-
-# Install Node.js dependencies
-npm install
-
-# Start the server
-node index.js
+npm start  # This runs nodemon index.js for development
 ```
 
-The backend server will start on http://localhost:8000
+You should see:
+
+- "Server running on port 8000"
+- The backend server will be available at http://localhost:8000
 
 2. **Start the Frontend Development Server**
+
+In a new VS Code terminal:
 
 ```bash
 cd Frontend/caption-craft
 npm run dev
 ```
 
-The frontend will be available at http://localhost:3000
+You should see:
+
+- Development server starting up
+- "Server ready" message
+- The frontend will be available at http://localhost:3000
+
+3. **Verify Everything is Running**
+
+- Backend health check: Visit http://localhost:8000/api/health in your browser
+- Frontend application: Visit http://localhost:3000 in your browser
+- Both servers should be running without any console errors
 
 ## Using the Application
 
