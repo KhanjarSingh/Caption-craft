@@ -45,11 +45,10 @@ cd <repository-name>
 ```bash
 cd Backend
 
-# Create and activate a Python virtual environment (recommended)
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\\Scripts\\activate
+# Install Node.js dependencies
+npm install
 
-# Install Python dependencies
+# Install Python dependencies (required for transcription)
 pip install -r requirements.txt
 ```
 
@@ -68,9 +67,12 @@ npm install
 
 ```bash
 cd Backend
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\\Scripts\\activate
-python index.js
+
+# Install Node.js dependencies
+npm install
+
+# Start the server
+node index.js
 ```
 
 The backend server will start on http://localhost:8000
