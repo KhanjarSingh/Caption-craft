@@ -1,9 +1,0 @@
-{
-  "dependencies": {
-    "@remotion/player": "^4.0.354"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-react": "^5.0.4",
-    "vite": "^7.1.7"
-  }
-}
